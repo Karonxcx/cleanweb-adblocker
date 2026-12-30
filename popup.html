@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanWeb AdBlocker</title>
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Top Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img id="brandLogo" class="brand-logo" src="icons/logo.svg" alt="CleanWeb" />
+        <div class="brand-text">
+          <div class="brand-title">
+            CleanWeb <span>2.0</span>
+          </div>
+          <div id="brandStatus" class="brand-status">
+            <span class="status-dot"></span>
+            <span id="statusText" data-i18n="statusProtected">Protection active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeBtn" class="cw-icon-btn" type="button" aria-label="Changer de thème" title="Thème">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="openOptionsIconBtn" class="cw-icon-btn" type="button" aria-label="Paramètres" data-i18n-title="popupSettings" title="Paramètres">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Power & Current Site Control -->
+    <section class="hero-card" aria-label="Contrôle de protection">
+      <div class="hero-top">
+        <button id="powerBtn" class="power-btn" type="button" aria-pressed="true" data-i18n-title="popupPowerOn" title="Désactiver la protection">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v10"></path>
+            <path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path>
+          </svg>
+        </button>
+
+        <div class="site-meta">
+          <div class="site-meta-label" data-i18n="popupSiteControl">Site actuel</div>
+          <div id="siteDomain" class="site-domain">—</div>
+        </div>
+      </div>
+
+      <button id="siteToggleBtn" class="site-toggle-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="10" y1="15" x2="10" y2="9"></line>
+          <line x1="14" y1="15" x2="14" y2="9"></line>
+        </svg>
+        <span id="siteToggleLabel" data-i18n="popupPauseSite">Mettre en pause sur ce site</span>
+      </button>
+
+      <div id="reloadBanner" class="reload-banner">
+        <span data-i18n="popupReloadHint">Actualisez la page pour appliquer</span>
+        <button id="reloadBtn" class="reload-btn" type="button">↻</button>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics-grid" aria-label="Statistiques">
+      <div class="metric-tile">
+        <div id="pageCount" class="metric-val highlight tabular">0</div>
+        <div class="metric-label" data-i18n="popupThisPage">Cette page</div>
+      </div>
+      <div class="metric-tile">
+        <div id="todayCount" class="metric-val tabular">0</div>
+        <div class="metric-label" data-i18n="popupToday">Aujourd'hui</div>
+      </div>
+      <div class="metric-tile">
+        <div id="totalCount" class="metric-val tabular">0</div>
+        <div class="metric-label" data-i18n="popupTotal">Total bloqué</div>
+      </div>
+    </section>
+
+    <!-- Quick Module Toggles -->
+    <section class="section-card" aria-label="Filtres rapides">
+      <div class="section-head">
+        <span class="section-title" data-i18n="popupQuickFilters">Filtres rapides</span>
+        <span id="savedBadge" class="saved-badge tabular">0 Ko</span>
+      </div>
+      <div class="quick-grid">
+        <button class="filter-chip active" data-module="ads" type="button">
+          <span class="chip-dot"></span>
+          <span data-i18n="popupModAds">Publicités</span>
+        </button>
+        <button class="filter-chip active" data-module="trackers" type="button">
+          <span class="chip-dot"></span>
+          <span data-i18n="popupModTrackers">Traceurs</span>
+        </button>
+        <button class="filter-chip active" data-module="youtube" type="button">
+          <span class="chip-dot"></span>
+          <span data-i18n="popupModYoutube">YouTube</span>
+        </button>
+        <button class="filter-chip active" data-module="cosmetic" type="button">
+          <span class="chip-dot"></span>
+          <span data-i18n="popupModCosmetic">Cosmétique</span>
+        </button>
+        <button class="filter-chip" data-module="cookies" type="button">
+          <span class="chip-dot"></span>
+          <span data-i18n="popupModCookies">Cookies</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar -->
+    <footer class="popup-footer">
+      <button id="pickerBtn" class="action-btn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="7"></circle>
+          <line x1="12" y1="2" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="22" y2="12"></line>
+        </svg>
+        <span data-i18n="popupPickElement">Masquer un élément</span>
+      </button>
+
+      <button id="openOptionsBtn" class="action-btn primary" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+          <line x1="1" y1="14" x2="7" y2="14"></line>
+          <line x1="9" y1="8" x2="15" y2="8"></line>
+          <line x1="17" y1="16" x2="23" y2="16"></line>
+        </svg>
+        <span data-i18n="popupSettings">Paramètres</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="shared/defaults.js"></script>
+  <script src="shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

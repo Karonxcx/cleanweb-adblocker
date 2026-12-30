@@ -1,0 +1,13 @@
+# Chrome extension generated rule cache
+_metadata/
+
+# Build & packaging outputs
+*.zip
+*.crx
+*.pem
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96" role="img" aria-label="CleanWeb AdBlocker">
+  <defs>
+    <linearGradient id="cwm-left" x1="18" y1="12" x2="64" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="55%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="cwm-right" x1="64" y1="12" x2="110" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="55%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <clipPath id="cwm-clip">
+      <path d="M64 8C51.2 14.2 35.6 18.8 18.4 20.6C15.8 20.9 14 23.1 14 25.7V56.4C14 88.2 35.4 109.1 61.5 119.3C63.1 119.9 64.9 119.9 66.5 119.3C92.6 109.1 114 88.2 114 56.4V25.7C114 23.1 112.2 20.9 109.6 20.6C92.4 18.8 76.8 14.2 64 8Z" />
+    </clipPath>
+  </defs>
+
+  <g transform="translate(8, 6) scale(0.66)">
+    <g clip-path="url(#cwm-clip)">
+      <rect x="0" y="0" width="64" height="128" fill="url(#cwm-left)" />
+      <rect x="64" y="0" width="64" height="128" fill="url(#cwm-right)" />
+      <path d="M14 20.6L64 8L114 20.6V40L14 68V20.6Z" fill="#FFFFFF" fill-opacity="0.08" />
+    </g>
+    <path
+      d="M42.5 66.5L56.8 80.8L87.5 48.2"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="12"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <text x="100" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#111827">Clean<tspan fill="#059669">Web</tspan></text>
+  <text x="102" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#64748B">ADBLOCKER</text>
+</svg>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanWeb AdBlocker — Paramètres</title>
+  <link rel="icon" type="image/svg+xml" href="icons/logo.svg" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img id="sidebarLogo" class="sidebar-logo" src="icons/logo.svg" alt="CleanWeb" />
+        <div>
+          <div class="sidebar-brand-name">CleanWeb</div>
+          <div class="sidebar-brand-sub">AdBlocker</div>
+        </div>
+      </div>
+
+      <div id="sidebarStatus" class="sidebar-status">
+        <span class="sidebar-status-dot"></span>
+        <span id="sidebarStatusText" data-i18n="statusProtected">Protection active</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Sections">
+        <button class="nav-btn active" data-tab="protection" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span data-i18n="navProtection">Protection</span>
+        </button>
+
+        <button class="nav-btn" data-tab="whitelist" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span data-i18n="navWhitelist">Liste blanche</span>
+          <span id="navWhitelistCount" class="nav-pill tabular">0</span>
+        </button>
+
+        <button class="nav-btn" data-tab="filters" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span data-i18n="navFilters">Filtres personnalisés</span>
+          <span id="navFiltersCount" class="nav-pill tabular">0</span>
+        </button>
+
+        <button class="nav-btn" data-tab="stats" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span data-i18n="navStats">Statistiques</span>
+        </button>
+
+        <button class="nav-btn" data-tab="preferences" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span data-i18n="navPreferences">Préférences</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong data-i18n="sidebarVersion">Version 2.0.0</strong>
+        <span data-i18n="sidebarLocalNote">100 % local · Zéro télémétrie</span>
+      </div>
+    </aside>
+
+    <!-- Main Panels Container -->
+    <main class="main">
+      <!-- PANEL 1: PROTECTION -->
+      <section id="tab-protection" class="panel active">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" data-i18n="protTitle">Moteur de protection</h1>
+            <p class="panel-subtitle" data-i18n="protSubtitle">
+              Configurez les listes de blocage réseau, le filtrage visuel et la protection YouTube.
+            </p>
+          </div>
+        </div>
+
+        <!-- Master Switch Banner -->
+        <div id="masterCard" class="master-card">
+          <div class="master-left">
+            <div class="master-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="setting-title" data-i18n="protMasterTitle">Protection globale CleanWeb</div>
+              <div class="setting-desc" data-i18n="protMasterDesc">
+                Active ou suspend instantanément toutes les règles réseau et cosmétiques.
+              </div>
+            </div>
+          </div>
+          <label class="cw-switch">
+            <input id="optMasterEnabled" type="checkbox" checked />
+            <span class="cw-switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-label" data-i18n="protModulesHeading">Listes et modules de filtrage</div>
+
+        <div class="modules-grid">
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modAdsTitle">Publicités réseau</span>
+                <span class="rule-tag tabular"><span id="countAds">75</span> <span data-i18n="rulesBadge">règles</span></span>
+              </div>
+              <p class="module-desc" data-i18n="modAdsDesc">Bloque les principales régies publicitaires, bannières et serveurs d'annonces.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="ads" type="checkbox" checked />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modTrackersTitle">Anti-traceurs & vie privée</span>
+                <span class="rule-tag tabular"><span id="countTrackers">50</span> <span data-i18n="rulesBadge">règles</span></span>
+              </div>
+              <p class="module-desc" data-i18n="modTrackersDesc">Empêche les scripts d'analyse, pixels espions et profilage inter-sites.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="trackers" type="checkbox" checked />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modPopupsTitle">Pop-ups, malvertising & crypto-mineurs</span>
+                <span class="rule-tag tabular"><span id="countPopups">30</span> <span data-i18n="rulesBadge">règles</span></span>
+              </div>
+              <p class="module-desc" data-i18n="modPopupsDesc">Bloque les fenêtres intrusives, redirections abusives et scripts de minage.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="popups" type="checkbox" checked />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modSocialTitle">Widgets sociaux traceurs</span>
+                <span class="rule-tag tabular"><span id="countSocial">18</span> <span data-i18n="rulesBadge">règles</span></span>
+              </div>
+              <p class="module-desc" data-i18n="modSocialDesc">Bloque les boutons de partage et scripts de suivi des réseaux sociaux.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="social" type="checkbox" />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modCosmeticTitle">Filtrage cosmétique (CSS)</span>
+              </div>
+              <p class="module-desc" data-i18n="modCosmeticDesc">Supprime les espaces vides et encarts sponsorisés résiduels dans les pages.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="cosmetic" type="checkbox" checked />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modYoutubeTitle">Protection YouTube avancée</span>
+              </div>
+              <p class="module-desc" data-i18n="modYoutubeDesc">Masque les encarts sponsorisés et gère intelligemment les annonces vidéo.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="youtube" type="checkbox" checked />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modCookiesTitle">Masquage des bannières de cookies</span>
+              </div>
+              <p class="module-desc" data-i18n="modCookiesDesc">Masque visuellement la majorité des bandeaux de consentement RGPD.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="cookies" type="checkbox" />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="module-card">
+            <div class="module-info">
+              <div class="module-head">
+                <span class="module-name" data-i18n="modAnnoyancesTitle">Nuisances & pop-ups newsletter</span>
+              </div>
+              <p class="module-desc" data-i18n="modAnnoyancesDesc">Réduit les modales d'abonnement, bandeaux promotionnels et contenus recommandés.</p>
+            </div>
+            <label class="cw-switch">
+              <input data-mod="annoyances" type="checkbox" checked />
+              <span class="cw-switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- YouTube Fine-Tuning -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="ytSectionHeading">Options dédiées à YouTube</h2>
+            </div>
+          </div>
+
+          <div id="youtubeSubSection" class="sub-settings-list">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="ytAutoSkipTitle">Ignorer automatiquement les annonces</div>
+                <div class="setting-desc" data-i18n="ytAutoSkipDesc">Clique sur le bouton « Ignorer » dès qu'il apparaît et passe les pré-rolls.</div>
+              </div>
+              <label class="cw-switch">
+                <input data-yt="autoSkip" type="checkbox" checked />
+                <span class="cw-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="ytMuteAdsTitle">Couper le son pendant les annonces</div>
+                <div class="setting-desc" data-i18n="ytMuteAdsDesc">Met la vidéo en sourdine durant la pub puis restaure automatiquement votre volume.</div>
+              </div>
+              <label class="cw-switch">
+                <input data-yt="muteAds" type="checkbox" checked />
+                <span class="cw-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="ytSpeedUpTitle">Accélérer les annonces non-ignorables</div>
+                <div class="setting-desc" data-i18n="ytSpeedUpDesc">Lit les publicités vidéo à vitesse maximale puis rétablit votre vitesse d'origine.</div>
+              </div>
+              <label class="cw-switch">
+                <input data-yt="speedUpAds" type="checkbox" checked />
+                <span class="cw-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="ytHidePromosTitle">Masquer bannières et cartes sponsorisées</div>
+                <div class="setting-desc" data-i18n="ytHidePromosDesc">Nettoie la page d'accueil, les résultats de recherche et les overlays du lecteur.</div>
+              </div>
+              <label class="cw-switch">
+                <input data-yt="hidePromos" type="checkbox" checked />
+                <span class="cw-switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: WHITELIST -->
+      <section id="tab-whitelist" class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" data-i18n="wlTitle">Liste blanche (Sites autorisés)</h1>
+            <p class="panel-subtitle" data-i18n="wlSubtitle">
+              CleanWeb suspend automatiquement le blocage réseau et cosmétique sur ces domaines.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="whitelistForm" class="inline-form">
+            <input
+              id="whitelistInput"
+              class="cw-input"
+              type="text"
+              autocomplete="off"
+              data-i18n-placeholder="wlInputPlaceholder"
+              placeholder="ex. lemonde.fr ou https://exemple.com"
+            />
+            <button class="btn btn-primary" type="submit" data-i18n="wlAddBtn">Autoriser ce site</button>
+          </form>
+          <div id="whitelistError" class="form-error"></div>
+
+          <div class="toolbar-row">
+            <input
+              id="whitelistSearch"
+              class="cw-input cw-input-sm"
+              type="search"
+              data-i18n-placeholder="wlSearchPlaceholder"
+              placeholder="Rechercher un domaine..."
+            />
+            <button id="whitelistClearBtn" class="btn btn-danger btn-sm" type="button" data-i18n="wlClearAll">
+              Tout effacer
+            </button>
+          </div>
+
+          <div id="whitelistList" class="item-list"></div>
+
+          <div id="whitelistEmpty" class="empty-state">
+            <div class="empty-state-title" data-i18n="wlEmptyTitle">Aucun site en liste blanche</div>
+            <div class="empty-state-desc" data-i18n="wlEmptyDesc">
+              Ajoutez un domaine ci-dessus ou utilisez le bouton de pause dans le popup.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: CUSTOM FILTERS -->
+      <section id="tab-filters" class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" data-i18n="cfTitle">Filtres personnalisés</h1>
+            <p class="panel-subtitle" data-i18n="cfSubtitle">
+              Ajoutez vos propres domaines à bloquer ou gérez les sélecteurs CSS masqués sur les pages.
+            </p>
+          </div>
+        </div>
+
+        <!-- Custom Blocked Domains -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="cfDomainsHeading">Domaines bloqués personnalisés</h2>
+              <p class="card-desc" data-i18n="cfDomainsDesc">
+                Bloque toutes les requêtes réseau vers ces domaines (règles dynamiques Chrome).
+              </p>
+            </div>
+          </div>
+
+          <form id="customDomainForm" class="inline-form">
+            <input
+              id="customDomainInput"
+              class="cw-input"
+              type="text"
+              autocomplete="off"
+              data-i18n-placeholder="cfDomainPlaceholder"
+              placeholder="ex. ads.exemple.com"
+            />
+            <button class="btn btn-primary" type="submit" data-i18n="cfAddDomainBtn">Bloquer le domaine</button>
+          </form>
+          <div id="customDomainError" class="form-error"></div>
+
+          <div id="customDomainList" class="item-list"></div>
+          <div id="customDomainEmpty" class="empty-state">
+            <div class="empty-state-desc" data-i18n="cfDomainsEmpty">Aucun domaine personnalisé bloqué.</div>
+          </div>
+        </div>
+
+        <!-- Custom Cosmetic Rules -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="cfCosmeticHeading">Règles cosmétiques (Sélecteurs CSS)</h2>
+              <p class="card-desc" data-i18n="cfCosmeticDesc">
+                Inclut les éléments masqués avec le sélecteur visuel depuis le popup.
+              </p>
+            </div>
+          </div>
+
+          <form id="customCosmeticForm" class="inline-form">
+            <input
+              id="cosmeticDomainInput"
+              class="cw-input cw-input-sm"
+              type="text"
+              autocomplete="off"
+              data-i18n-placeholder="cfCosmeticDomainPlaceholder"
+              placeholder="Domaine (* pour tous les sites)"
+            />
+            <input
+              id="cosmeticSelectorInput"
+              class="cw-input mono"
+              type="text"
+              autocomplete="off"
+              data-i18n-placeholder="cfCosmeticSelectorPlaceholder"
+              placeholder="Sélecteur CSS (ex. .promo-banner, #popup)"
+            />
+            <button class="btn btn-primary" type="submit" data-i18n="cfAddCosmeticBtn">Ajouter la règle</button>
+          </form>
+          <div id="customCosmeticError" class="form-error"></div>
+
+          <div id="customCosmeticList" class="item-list"></div>
+          <div id="customCosmeticEmpty" class="empty-state">
+            <div class="empty-state-desc" data-i18n="cfCosmeticEmpty">Aucune règle cosmétique personnalisée.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: STATISTICS -->
+      <section id="tab-stats" class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" data-i18n="stTitle">Statistiques & Journal</h1>
+            <p class="panel-subtitle" data-i18n="stSubtitle">
+              Suivez l'activité de blocage en temps réel. Toutes les données restent sur votre appareil.
+            </p>
+          </div>
+          <button id="resetStatsBtn" class="btn btn-danger btn-sm" type="button" data-i18n="stClearStats">
+            Réinitialiser les statistiques
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="stTotal">Total bloqué</div>
+            <div id="statTotal" class="kpi-val accent tabular">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="stToday">Aujourd'hui</div>
+            <div id="statToday" class="kpi-val tabular">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="stBandwidth">Données économisées</div>
+            <div id="statBandwidth" class="kpi-val tabular">0 Ko</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="stTimeSaved">Temps gagné estimé</div>
+            <div id="statTime" class="kpi-val tabular">0 s</div>
+          </div>
+        </div>
+
+        <div class="stats-two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="stByCategory">Répartition par catégorie</h2>
+            </div>
+            <div id="categoryBars" class="bar-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="stTopDomains">Domaines les plus bloqués</h2>
+            </div>
+            <div id="topDomainsList" class="bar-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="stRecentLog">Journal récent des blocages</h2>
+          </div>
+          <div class="log-table-wrap">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th data-i18n="logColTime">Heure</th>
+                  <th data-i18n="logColBlocked">Domaine bloqué</th>
+                  <th data-i18n="logColSite">Site visité</th>
+                  <th data-i18n="logColCategory">Catégorie</th>
+                </tr>
+              </thead>
+              <tbody id="recentLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: PREFERENCES -->
+      <section id="tab-preferences" class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" data-i18n="prefTitle">Apparence & Préférences</h1>
+            <p class="panel-subtitle" data-i18n="prefSubtitle">
+              Personnalisez l'interface, la langue et gérez la sauvegarde de votre configuration.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="prefAppearanceHeading">Interface & Affichage</h2>
+          </div>
+
+          <div class="sub-settings-list">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefThemeLabel">Thème visuel</div>
+                <div class="setting-desc" data-i18n="prefThemeDesc">Choisissez le mode sombre, clair ou suivez le thème de votre système.</div>
+              </div>
+              <div class="segmented" role="group" aria-label="Theme">
+                <button class="seg-btn active" data-theme-choice="dark" type="button" data-i18n="themeDark">Sombre</button>
+                <button class="seg-btn" data-theme-choice="light" type="button" data-i18n="themeLight">Clair</button>
+                <button class="seg-btn" data-theme-choice="system" type="button" data-i18n="themeSystem">Système</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefLangLabel">Langue de l'interface</div>
+                <div class="setting-desc" data-i18n="prefLangDesc">Change instantanément la langue du popup et des paramètres.</div>
+              </div>
+              <select id="prefLangSelect" class="cw-select">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefBadgeLabel">Compteur sur l'icône</div>
+                <div class="setting-desc" data-i18n="prefBadgeDesc">Affiche le nombre d'éléments bloqués sur l'onglet actif dans la barre d'outils.</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="swatches" id="badgeSwatches" aria-label="Couleur du badge">
+                  <button class="swatch active" data-color="#10b981" style="background:#10b981" type="button" title="Émeraude"></button>
+                  <button class="swatch" data-color="#0ea5e9" style="background:#0ea5e9" type="button" title="Bleu"></button>
+                  <button class="swatch" data-color="#f59e0b" style="background:#f59e0b" type="button" title="Ambre"></button>
+                  <button class="swatch" data-color="#ef4444" style="background:#ef4444" type="button" title="Corail"></button>
+                  <button class="swatch" data-color="#64748b" style="background:#64748b" type="button" title="Ardoise"></button>
+                </div>
+                <label class="cw-switch">
+                  <input id="prefShowBadge" type="checkbox" checked />
+                  <span class="cw-switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefCompactLabel">Mode popup compact</div>
+                <div class="setting-desc" data-i18n="prefCompactDesc">Réduit l'espacement du popup pour un accès encore plus rapide.</div>
+              </div>
+              <label class="cw-switch">
+                <input id="prefCompactPopup" type="checkbox" />
+                <span class="cw-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefLogLabel">Journal local des blocages</div>
+                <div class="setting-desc" data-i18n="prefLogDesc">Enregistre localement les domaines bloqués pour alimenter les statistiques.</div>
+              </div>
+              <label class="cw-switch">
+                <input id="prefLogEnabled" type="checkbox" checked />
+                <span class="cw-switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="prefBackupHeading">Sauvegarde & Réinitialisation</h2>
+          </div>
+
+          <div class="sub-settings-list">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefExportTitle">Exporter la configuration</div>
+                <div class="setting-desc" data-i18n="prefExportDesc">Télécharge vos paramètres, listes blanche et filtres au format JSON.</div>
+              </div>
+              <button id="exportConfigBtn" class="btn" type="button" data-i18n="prefExportBtn">Exporter (.json)</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefImportTitle">Importer une configuration</div>
+                <div class="setting-desc" data-i18n="prefImportDesc">Restaure une sauvegarde CleanWeb précédemment exportée.</div>
+              </div>
+              <button id="importConfigBtn" class="btn" type="button" data-i18n="prefImportBtn">Importer (.json)</button>
+              <input id="importFileInput" type="file" accept="application/json,.json" style="display:none" />
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="prefResetTitle">Réinitialiser tous les paramètres</div>
+                <div class="setting-desc" data-i18n="prefResetDesc">Rétablit la configuration d'origine de CleanWeb AdBlocker.</div>
+              </div>
+              <button id="resetAllBtn" class="btn btn-danger" type="button" data-i18n="prefResetBtn">Tout réinitialiser</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="cw-toast" role="status" aria-live="polite">
+    <span class="cw-toast-dot"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="shared/defaults.js"></script>
+  <script src="shared/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

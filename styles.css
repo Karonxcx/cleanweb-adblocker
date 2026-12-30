@@ -1,0 +1,99 @@
+/* CleanWeb AdBlocker v2.0.0 — Modular Cosmetic Filtering Stylesheet */
+
+/* =========================================================================
+   1. Generic Ad Containers & Network Widgets
+   ========================================================================= */
+html.cleanweb-cosmetic-active ins.adsbygoogle,
+html.cleanweb-cosmetic-active [id^="google_ads_iframe"],
+html.cleanweb-cosmetic-active [id^="div-gpt-ad"],
+html.cleanweb-cosmetic-active [id*="div-gpt-ad-"],
+html.cleanweb-cosmetic-active [data-ad-slot],
+html.cleanweb-cosmetic-active [data-google-query-id],
+html.cleanweb-cosmetic-active [data-ad-client],
+html.cleanweb-cosmetic-active .adsbygoogle,
+html.cleanweb-cosmetic-active .ad-banner,
+html.cleanweb-cosmetic-active .ad-container,
+html.cleanweb-cosmetic-active .ad-wrapper,
+html.cleanweb-cosmetic-active .adsbox,
+html.cleanweb-cosmetic-active .sponsored-ad,
+html.cleanweb-cosmetic-active iframe[src*="doubleclick.net"],
+html.cleanweb-cosmetic-active iframe[src*="googlesyndication.com"],
+html.cleanweb-cosmetic-active iframe[src*="amazon-adsystem.com"],
+html.cleanweb-cosmetic-active iframe[src*="criteo.com"],
+html.cleanweb-cosmetic-active iframe[src*="adnxs.com"],
+html.cleanweb-cosmetic-active .taboola-widget,
+html.cleanweb-cosmetic-active #taboola-below-article-thumbnails,
+html.cleanweb-cosmetic-active [id^="taboola-"],
+html.cleanweb-cosmetic-active .OUTBRAIN,
+html.cleanweb-cosmetic-active [data-widget-id*="outbrain"],
+html.cleanweb-cosmetic-active .mgbox,
+html.cleanweb-cosmetic-active [id^="rc-widget-"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* =========================================================================
+   2. YouTube Banners, Sponsored Feed Cards & Player Overlays
+   ========================================================================= */
+html.cleanweb-youtube-active ytd-ad-slot-renderer,
+html.cleanweb-youtube-active ytd-banner-promo-renderer,
+html.cleanweb-youtube-active ytd-statement-banner-renderer,
+html.cleanweb-youtube-active ytd-in-feed-ad-layout-renderer,
+html.cleanweb-youtube-active ytd-display-ad-renderer,
+html.cleanweb-youtube-active ytd-promoted-sparkles-web-renderer,
+html.cleanweb-youtube-active ytd-promoted-video-renderer,
+html.cleanweb-youtube-active ytd-compact-promoted-video-renderer,
+html.cleanweb-youtube-active ytd-action-companion-ad-renderer,
+html.cleanweb-youtube-active ytd-companion-slot-renderer,
+html.cleanweb-youtube-active ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html.cleanweb-youtube-active ytd-merch-shelf-renderer,
+html.cleanweb-youtube-active #masthead-ad,
+html.cleanweb-youtube-active #player-ads,
+html.cleanweb-youtube-active .ytp-ad-overlay-container,
+html.cleanweb-youtube-active .ytp-ad-text-overlay,
+html.cleanweb-youtube-active .ytp-ad-image-overlay,
+html.cleanweb-youtube-active .ytd-mealbar-promo-renderer,
+html.cleanweb-youtube-active tp-yt-paper-dialog:has(yt-mealbar-promo-renderer) {
+  display: none !important;
+}
+
+/* =========================================================================
+   3. Cookie Consent Banners (Opt-in module)
+   ========================================================================= */
+html.cleanweb-cookies-active #onetrust-banner-sdk,
+html.cleanweb-cookies-active #onetrust-consent-sdk .onetrust-pc-dark-filter,
+html.cleanweb-cookies-active #CybotCookiebotDialog,
+html.cleanweb-cookies-active #CybotCookiebotDialogBodyUnderlay,
+html.cleanweb-cookies-active #didomi-host,
+html.cleanweb-cookies-active .didomi-popup-container,
+html.cleanweb-cookies-active .qc-cmp2-container,
+html.cleanweb-cookies-active .cky-consent-container,
+html.cleanweb-cookies-active #axeptio_overlay,
+html.cleanweb-cookies-active #cookie-law-info-bar,
+html.cleanweb-cookies-active .cc-window.cc-banner,
+html.cleanweb-cookies-active #usercentrics-root,
+html.cleanweb-cookies-active [id^="sp_message_container_"],
+html.cleanweb-cookies-active .truste_overlay,
+html.cleanweb-cookies-active .truste_box_overlay {
+  display: none !important;
+}
+
+/* =========================================================================
+   4. Annoyances, Sponsored Widgets & Floating Promo Bars
+   ========================================================================= */
+html.cleanweb-annoyances-active .ob-smartfeed-wrapper,
+html.cleanweb-annoyances-active .trc_rbox_container,
+html.cleanweb-annoyances-active .revcontent-widget,
+html.cleanweb-annoyances-active .sharethis-inline-share-buttons,
+html.cleanweb-annoyances-active .addthis_inline_share_toolbox,
+html.cleanweb-annoyances-active #at-expanding-share-button,
+html.cleanweb-annoyances-active .sumome-smartbar-popup,
+html.cleanweb-annoyances-active .optinmonster-overlay,
+html.cleanweb-annoyances-active .klaviyo-popup {
+  display: none !important;
+}
