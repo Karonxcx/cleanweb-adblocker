@@ -18,7 +18,7 @@
 5. Select the extracted folder containing `manifest.json`.
 
 ## Development checks
-GitHub Actions validates JavaScript syntax, the Manifest V3 declaration and each referenced DNR JSON ruleset on pushes and pull requests.
+Run these checks locally before packaging: validate JavaScript syntax, parse the Manifest V3 file and verify every referenced Declarative Net Request JSON ruleset.
 
 ## Repository layout
 - `background.js`, `content.js`: background and page integration.
