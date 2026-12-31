@@ -1,36 +1,77 @@
-# This workflow will run tests using node and then publish a package to GitHub Packages when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
-
-name: Node.js Package
+name: CleanWeb validation
 
 on:
-  release:
-    types: [created]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  validate:
+    name: Validate extension sources and filter rules
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - run: npm test
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  publish-gpr:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-          registry-url: https://npm.pkg.github.com/
-      - run: npm ci
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
+
+      - name: Validate manifest and declarativeNetRequest rules
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          if (manifest.manifest_version !== 3) {
+            throw new Error('The extension must use Manifest V3.');
+          }
+
+          const resources = manifest.declarative_net_request?.rule_resources;
+          if (!Array.isArray(resources) || resources.length === 0) {
+            throw new Error('No declarativeNetRequest rule resources are declared.');
+          }
+
+          for (const resource of resources) {
+            if (!resource.path || !fs.existsSync(resource.path)) {
+              throw new Error(`Missing ruleset file: ${resource.path}`);
+            }
+
+            const rules = JSON.parse(fs.readFileSync(resource.path, 'utf8'));
+            if (!Array.isArray(rules)) {
+              throw new Error(`Ruleset must contain a JSON array: ${resource.path}`);
+            }
+
+            const ids = new Set();
+            for (const rule of rules) {
+              if (!Number.isInteger(rule.id) || rule.id <= 0) {
+                throw new Error(`Invalid rule ID in ${resource.path}`);
+              }
+              if (ids.has(rule.id)) {
+                throw new Error(`Duplicate rule ID ${rule.id} in ${resource.path}`);
+              }
+              ids.add(rule.id);
+              if (!rule.action || !rule.condition) {
+                throw new Error(`Rule ${rule.id} is missing action or condition in ${resource.path}`);
+              }
+            }
+            console.log(`Validated ${resource.path}: ${rules.length} rules`);
+          }
+          NODE
