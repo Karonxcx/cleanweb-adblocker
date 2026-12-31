@@ -33,3 +33,12 @@ See [Releases](https://github.com/Karonxcx/cleanweb-adblocker/releases) for pack
 ## Developer
 
 **Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
+
+
+## Languages
+
+The extension keeps its French and English user-interface translations. Project documentation, repository presentation and release notes are maintained in English.
+
+## Licensing
+
+The original CleanWeb AdBlocker source is released under the [MIT License](LICENSE). The project currently has no separately bundled third-party runtime libraries. Browser APIs and browser engines remain the property of their respective providers.
