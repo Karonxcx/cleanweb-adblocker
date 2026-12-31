@@ -28,3 +28,8 @@ GitHub Actions validates JavaScript syntax, the Manifest V3 declaration and each
 - `icons/`: extension artwork.
 
 See [Releases](https://github.com/Karonxcx/cleanweb-adblocker/releases) for packaged builds.
+
+
+## Developer
+
+**Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
