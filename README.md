@@ -1,4 +1,14 @@
-# CleanWeb AdBlocker
+<p align="center">
+  <img src="icons/logo-wordmark.svg" alt="CleanWeb AdBlocker 2.0.0" width="220" />
+</p>
+
+<h1 align="center">CleanWeb AdBlocker 2.0.0</h1>
+
+<p align="center"><strong>Extension Chromium</strong></p>
+
+<p align="center"><code>Chrome / Edge / Brave</code> &nbsp;·&nbsp; <code>MIT</code> &nbsp;·&nbsp; <a href="https://github.com/Karonxcx/cleanweb-adblocker/releases">Releases</a></p>
+
+---
 
 **CleanWeb AdBlocker 2.0.0** is a lightweight, local-first Chromium extension built on Manifest V3. It blocks advertising, trackers, pop-ups and selected YouTube ad endpoints, and includes a visual element picker, per-site controls, statistics, custom filters and bilingual French/English settings.
 
