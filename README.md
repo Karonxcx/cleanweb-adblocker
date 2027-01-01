@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanWeb AdBlocker 2.0.0</h1>
 
-<p align="center"><strong>Extension Chromium</strong></p>
+<p align="center"><strong>Chromium browser extension</strong></p>
 
 <p align="center"><code>Chrome / Edge / Brave</code> &nbsp;·&nbsp; <code>MIT</code> &nbsp;·&nbsp; <a href="https://github.com/Karonxcx/cleanweb-adblocker/releases">Releases</a></p>
 
