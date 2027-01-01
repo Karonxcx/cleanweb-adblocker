@@ -52,3 +52,7 @@ The extension keeps its French and English user-interface translations. Project 
 ## Licensing
 
 The original CleanWeb AdBlocker source is released under the [MIT License](LICENSE). The project currently has no separately bundled third-party runtime libraries. Browser APIs and browser engines remain the property of their respective providers.
+
+## Contributing and project guide
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and submitting changes, and the [project guide](docs/PROJECT_GUIDE.md) for usage and development notes.
